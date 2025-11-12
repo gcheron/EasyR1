@@ -22,12 +22,12 @@ from typing import Any, Optional
 import torch
 import torch.distributed as dist
 from einops import rearrange
-from ray.experimental.tqdm_ray import tqdm
 from torch import nn
 from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
 
 from ...protocol import DataProto, batch_collate
 from ...trainer.core_algos import average_loss, compute_kl, compute_policy_loss
+from ...utils.tqdm_utils import tqdm_wrapper as tqdm
 from ...utils import torch_functional as VF
 from ...utils.py_functional import append_to_dict
 from ...utils.seqlen_balancing import prepare_dynamic_batch, restore_dynamic_batch

@@ -28,11 +28,11 @@ from typing import Any, Optional, Type
 import numpy as np
 import ray
 import torch
-from ray.experimental.tqdm_ray import tqdm
 from torchdata.stateful_dataloader import StatefulDataLoader
 from transformers import PreTrainedTokenizer, ProcessorMixin
 
 from ..protocol import DataProto, pad_dataproto_to_divisor, unpad_dataproto
+from ..utils.tqdm_utils import tqdm_wrapper as tqdm
 from ..single_controller.base import Worker
 from ..single_controller.ray import RayClassWithInitArgs, RayResourcePool, RayWorkerGroup
 from ..single_controller.ray.base import create_colocated_worker_cls
